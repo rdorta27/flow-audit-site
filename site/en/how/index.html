@@ -66,12 +66,13 @@
     <section id="how-step-1">
       <h2>1. Export one file per system</h2>
       <dl class="io">
-        <dt>What you give</dt><dd><p>One export from each system: catalog, order manager, process orchestrator and activation system, for the same month. Which fields, format and period each one needs: <a href="../systems/index.html#requisitos">the export table</a>.</p></dd>
+        <dt>What you give</dt><dd><p>One export from each system: catalog, order manager, process orchestrator, activation system and billing, for the same month. Which fields, format and period each one needs: <a href="../systems/index.html#requisitos">the export table</a>.</p></dd>
         <dt>What you type</dt><dd><p>Nothing. Each system exports with its own tool.</p></dd>
-        <dt>What comes out</dt><dd><p>Four files in one folder:</p><pre><code>catalog.json
+        <dt>What comes out</dt><dd><p>Five files in one folder. <code>billing.jsonl</code> records the charges: when billing started, and credits. It does not hold amounts.</p><pre><code>catalog.json
 oms_orders.csv
 bpm_history.jsonl
-provisioning.jsonl</code></pre></dd>
+provisioning.jsonl
+billing.jsonl</code></pre></dd>
       </dl>
     </section>
 
@@ -103,6 +104,7 @@ provisioning.jsonl</code></pre></dd>
         <dt>What comes out</dt><dd><p>It reads, joins by order and measures the quality of the data. No rule runs and no report is written. If the gate fails, it exits with code 3.</p><pre><code>flow-audit: read 5,023 rows from data/demo/oms_orders.csv
 flow-audit: read 5,021 rows from data/demo/bpm_history.jsonl
 flow-audit: read 5,390 rows from data/demo/provisioning.jsonl
+flow-audit: read 9,661 rows from data/demo/billing.jsonl
 flow-audit: joined 5,000 orders: 15,134 links sure, 300 inferred, 0 not joined
 flow-audit: gate passed
 Quality gate: passed
@@ -116,8 +118,8 @@ flow-audit: check finished: nothing was audited and no rule was run</code></pre>
       <dl class="io">
         <dt>What you give</dt><dd><p>The same folder and the same mapping. The output folder must exist.</p></dd>
         <dt>What you type</dt><dd><pre><code>deno task audit --dataset &lt;dir&gt; --out out</code></pre></dd>
-        <dt>What comes out</dt><dd><p>The five rules, with orders affected and hours estimated with example minutes, and the report files:</p><pre><code>R01@1 · 400 orders · estimate 283.3 h
-R02@1 · 4,167 orders · estimate 347.3 h
+        <dt>What comes out</dt><dd><p>The five rules that carry the hour total, with orders affected and hours estimated with example minutes. Other patterns are printed too and stay out of that total. The report files:</p><pre><code>R01@2 · 400 orders · estimate 283.3 h
+R02@2 · 4,167 orders · estimate 347.3 h
 R03@1 · 50 orders · estimate 317 h
 R04@2 · 20 orders · estimate 30 h
 R05@1 · 300 orders · estimate 225 h
@@ -125,7 +127,8 @@ R05@1 · 300 orders · estimate 225 h
 flow-audit: wrote out/findings.json
 flow-audit: wrote out/report.html
 flow-audit: wrote out/findings.csv
-flow-audit: wrote out/quality.json</code></pre></dd>
+flow-audit: wrote out/quality.json
+flow-audit: wrote out/manifest.json</code></pre></dd>
       </dl>
     </section>
 

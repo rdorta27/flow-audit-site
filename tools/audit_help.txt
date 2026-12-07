@@ -14,8 +14,9 @@ Usage:
   deno task audit --source stub [options]        simulated TMF server (`deno task stub`)
 
 What to read:
-  --dataset <dir>     Folder with the four exports: catalog.json, oms_orders.csv,
-                      bpm_history.jsonl, provisioning.jsonl. The demo is data/demo.
+  --dataset <dir>     Folder with the exports: catalog.json, oms_orders.csv,
+                      bpm_history.jsonl, provisioning.jsonl and billing.jsonl.
+                      The demo is data/demo.
   --mapping <file>    How the client's columns, states, ids, dates and time zones map to
                       ours. Default: data/demo/mapping.json (docs/architecture/mapping.md).
   --config <file>     Minutes per task and thresholds. Default: data/demo/config.json.
@@ -25,9 +26,9 @@ What to read:
                       FLOW_AUDIT_TMF_PAGE_SIZE, FLOW_AUDIT_TMF_MAX_REQUESTS.
 
 What to write:
-  --out <dir>         Existing folder for findings.json, findings.csv, report.html and
-                      quality.json (with --check, only quality.json). The `audit` task
-                      writes only under ./out.
+  --out <dir>         Existing folder for findings.json, findings.csv, report.html,
+                      quality.json and manifest.json (with --check, only quality.json).
+                      The `audit` task writes only under ./out.
   --quiet             No progress lines on stderr; the result on stdout is unchanged.
 
 Before trusting the result:

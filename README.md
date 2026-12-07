@@ -51,8 +51,10 @@ abre cada página en Chromium, en claro y oscuro, a 1280 y 500 px. Los dos corre
 
 ## Estado
 
-**Versión 0.5.1.** El sitio está en construcción, camino a Order-to-cash (0.6.0).
-Demo 1 (0.4.0) está cerrado. El informe real del motor está en `site/engine/`. La página de
+**El motor está en 0.5.5** (candidata de Order-to-cash). Las páginas publicadas y la copia
+`site/engine/` siguen en 0.5.1 hasta el sexto sistema (S-21): no se reescribieron las insignias
+ni ese informe congelado. El how-to (en, es, pt) ya nombra `billing.jsonl`.
+Demo 1 (0.4.0) está cerrado. El informe de ejemplo está en `site/engine/`. La página de
 ejemplo se arma desde `engine/findings.json`: pedidos medidos, causa, prueba y horas como
 estimación. Las landings explican el producto con un pedido de ejemplo (ORD-1005) y los cinco
 problemas R01–R05. Lo que falta está en `../specs/backlog.md`; lo cerrado, en `../specs/done/`.

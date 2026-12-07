@@ -66,12 +66,13 @@
     <section id="how-step-1">
       <h2>1. Exporte um arquivo por sistema</h2>
       <dl class="io">
-        <dt>O que você entrega</dt><dd><p>Uma exportação de cada sistema: catálogo, gestor de pedidos, orquestrador de processos e sistema de ativação, do mesmo mês. Quais campos, formato e período cada um pede: <a href="../systems/index.html#requisitos">a tabela de exportação</a>.</p></dd>
+        <dt>O que você entrega</dt><dd><p>Uma exportação de cada sistema: catálogo, gestor de pedidos, orquestrador de processos, sistema de ativação e faturamento, do mesmo mês. Quais campos, formato e período cada um pede: <a href="../systems/index.html#requisitos">a tabela de exportação</a>.</p></dd>
         <dt>O que você digita</dt><dd><p>Nada. Cada sistema exporta com a própria ferramenta.</p></dd>
-        <dt>O que sai</dt><dd><p>Quatro arquivos em uma pasta:</p><pre><code>catalog.json
+        <dt>O que sai</dt><dd><p>Cinco arquivos em uma pasta. <code>billing.jsonl</code> registra as cobranças: quando o faturamento começou e os créditos. Não traz valores.</p><pre><code>catalog.json
 oms_orders.csv
 bpm_history.jsonl
-provisioning.jsonl</code></pre></dd>
+provisioning.jsonl
+billing.jsonl</code></pre></dd>
       </dl>
     </section>
 
@@ -103,6 +104,7 @@ provisioning.jsonl</code></pre></dd>
         <dt>O que sai</dt><dd><p>Lê, une por pedido e mede a qualidade dos dados. Nenhuma regra roda e nenhum relatório é escrito. Se a porta falha, termina com código 3.</p><pre><code>flow-audit: read 5,023 rows from data/demo/oms_orders.csv
 flow-audit: read 5,021 rows from data/demo/bpm_history.jsonl
 flow-audit: read 5,390 rows from data/demo/provisioning.jsonl
+flow-audit: read 9,661 rows from data/demo/billing.jsonl
 flow-audit: joined 5,000 orders: 15,134 links sure, 300 inferred, 0 not joined
 flow-audit: gate passed
 Quality gate: passed
@@ -116,8 +118,8 @@ flow-audit: check finished: nothing was audited and no rule was run</code></pre>
       <dl class="io">
         <dt>O que você entrega</dt><dd><p>A mesma pasta e o mesmo mapeamento. A pasta de saída precisa existir.</p></dd>
         <dt>O que você digita</dt><dd><pre><code>deno task audit --dataset &lt;dir&gt; --out out</code></pre></dd>
-        <dt>O que sai</dt><dd><p>As cinco regras, com pedidos afetados e horas estimadas com minutos de exemplo, e os arquivos do relatório:</p><pre><code>R01@1 · 400 orders · estimate 283.3 h
-R02@1 · 4,167 orders · estimate 347.3 h
+        <dt>O que sai</dt><dd><p>As cinco regras que entram no total de horas, com pedidos afetados e horas estimadas com minutos de exemplo. Os outros padrões também são impressos e ficam fora desse total. Os arquivos do relatório:</p><pre><code>R01@2 · 400 orders · estimate 283.3 h
+R02@2 · 4,167 orders · estimate 347.3 h
 R03@1 · 50 orders · estimate 317 h
 R04@2 · 20 orders · estimate 30 h
 R05@1 · 300 orders · estimate 225 h
@@ -125,7 +127,8 @@ R05@1 · 300 orders · estimate 225 h
 flow-audit: wrote out/findings.json
 flow-audit: wrote out/report.html
 flow-audit: wrote out/findings.csv
-flow-audit: wrote out/quality.json</code></pre></dd>
+flow-audit: wrote out/quality.json
+flow-audit: wrote out/manifest.json</code></pre></dd>
       </dl>
     </section>
 
