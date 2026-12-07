@@ -57,7 +57,7 @@ ni ese informe congelado. El how-to (en, es, pt) ya nombra `billing.jsonl`.
 Demo 1 (0.4.0) está cerrado. El informe de ejemplo está en `site/engine/`. La página de
 ejemplo se arma desde `engine/findings.json`: pedidos medidos, causa, prueba y horas como
 estimación. Las landings explican el producto con un pedido de ejemplo (ORD-1005) y los cinco
-problemas R01–R05. Lo que falta está en `../specs/backlog.md`; lo cerrado, en `../specs/done/`.
+problemas R01–R05. Lo que falta y lo cerrado se registran en las notas de planificación, fuera de este repositorio.
 Contrasta las cifras con `site/engine/findings.json` antes de cambiarlas.
 
 ## Versiones
